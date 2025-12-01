@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administração - Wikipe</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-interno">
+            <a class="logo" href="index.html">
+                <span class="material-symbols-outlined icon">admin_panel_settings</span>
+                <span class="marca">Wikipe</span>
+                <span class="sub-marca">Admin</span>
+            </a>
+        </div>
+        <nav class="navegacao">
+            <ul>
+                <li><a href="index.html">Página principal</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li id="nav-logout-admin"><a href="#" id="btn-logout-admin">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <aside class="barra-lateral">
+            <div class="painel">
+                <strong>Gerenciamento</strong>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Painel exclusivo para administradores.</p>
+            </div>
+            <div class="painel">
+                <strong>Ações Perigosas</strong>
+                <div style="margin-top: 0.5rem;">
+                    <button type="button" class="botao" id="btn-excluir-todos"
+                        style="width: 100%; justify-content: center; color: #dc3545; border-color: #dc3545;">Excluir
+                        Todos</button>
+                </div>
+            </div>
+        </aside>
+
+        <article class="conteudo">
+            <header class="cabecalho-artigo">
+                <h1>Painel de Controle</h1>
+            </header>
+
+            <section class="secao-admin">
+                <h2>Cadastrar Usuário</h2>
+                <form class="formulario" id="formulario-cadastro" style="margin-bottom: 2rem;">
+                    <div class="campo">
+                        <label for="nome-usuario">Nome Completo</label>
+                        <input id="nome-usuario" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="email-usuario">E-mail</label>
+                        <input id="email-usuario" type="email" required>
+                    </div>
+                    <div class="campo">
+                        <label for="senha-usuario">Senha</label>
+                        <input id="senha-usuario" type="password" required>
+                    </div>
+                    <div class="campo">
+                        <label for="role-usuario">Nível de Acesso</label>
+                        <select id="role-usuario" required>
+                            <option value="padrao">Padrão</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="acoes-formulario">
+                        <button type="submit" class="botao primario">Cadastrar</button>
+                        <button type="button" class="botao link" id="btn-limpar-campos">Limpar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="secao-admin">
+                <h2>Lista de Usuários</h2>
+                <div class="campo" style="margin-bottom: 1rem;">
+                    <input id="pesquisa-usuario" type="search" placeholder="Filtrar usuários...">
+                </div>
+                <div id="mensagem-vazio" style="display: none; padding: 1rem; color: var(--claro);">Nenhum usuário
+                    encontrado.</div>
+                <ul id="lista-usuarios" class="lista-admin">
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

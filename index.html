@@ -1,117 +1,154 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" >
-    <meta name="viewport" content="width=device-width, initial-scale=1" >
-    <title>Wikipe Saberes Locais – Enciclopédia Urbana e Regional</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet" >
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" >
-    <link rel="stylesheet" href="styles.css" >
-  </head>
-  <body>
-    <header class="cabecalho">
-      <div class="cabecalho-interno">
-        <a class="logo" href="index.html" aria-label="Página principal Wikipe">
-          <span class="material-symbols-outlined icon" aria-hidden="true">menu_book</span>
-          <span class="marca">Wikipe</span>
-          <span class="sub-marca">Saberes Locais</span>
-        </a>
-        <form class="busca" role="search" onsubmit="return false;">
-          <button type="button" class="botao" onclick="alert('Funcionalidade de busca será implementada em breve!')">
-          <span class="material-symbols-outlined icon" aria-hidden="true">search</span>
-            Buscar
-          </button>
-        </form>
-      </div>
-      <nav class="navegacao" aria-label="Navegação principal">
-        <ul>
-          <li><a href="index.html">Página principal</a></li>
-          <li><a href="cadastro.html">Cadastro</a></li>
-          <li><a href="login.html">Entrar</a></li>
-        </ul>
-      </nav>
-    </header>
 
-    <main class="layout">
-      <aside class="barra-lateral" aria-label="Índice">
-        <div class="painel">
-          <h2>Conteúdo</h2>
-          <ol>
-            <li><a href="#introducao">Introdução</a></li>
-            <li><a href="#urbanidades">Saberes Urbanos</a></li>
-            <li><a href="#comunidades">Saberes Regionais</a></li>
-            <li><a href="#compartilhar">Compartilhe seus Saberes</a></li>
-          </ol>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wikipe Saberes Locais – Enciclopédia Urbana e Regional</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <a class="logo" href="index.html" aria-label="Página principal Wikipe">
+        <span class="material-symbols-outlined icon" aria-hidden="true">menu_book</span>
+        <span class="marca">Wikipe</span>
+        <span class="sub-marca">Saberes Locais</span>
+      </a>
+
+      <form class="busca" id="form-busca">
+        <input type="search" id="input-busca" placeholder="Pesquisar na Wikipe" aria-label="Pesquisar">
+        <button type="submit" class="botao" id="btn-buscar">
+          <span class="material-symbols-outlined icon" aria-hidden="true">search</span>
+          Buscar
+        </button>
+      </form>
+    </div>
+
+    <nav class="navegacao">
+      <ul>
+        <li><a href="index.html" id="link-home">Página principal</a></li>
+
+        <li id="nav-criar-artigo" style="display: none;"><a href="#" id="btn-criar-artigo">Criar Artigo</a></li>
+        <li id="nav-admin" style="display: none;"><a href="admin.html">Admin</a></li>
+
+        <li id="nav-cadastro"><a href="cadastro.html">Cadastro</a></li>
+        <li id="nav-login"><a href="login.html">Entrar</a></li>
+        <li id="nav-logout" style="display: none;"><a href="#" id="btn-logout">Sair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="barra-lateral">
+      <div class="painel">
+        <strong>Sessão</strong>
+        <p id="saudacao-usuario" style="margin-top: 0.5rem; font-size: 0.9rem;">Você está desconectado.</p>
+      </div>
+
+      <div class="painel">
+        <strong>Conteúdo</strong>
+        <ul style="margin-top: 0.5rem; list-style: none; padding-left: 0;">
+          <li><a href="#introducao">Introdução</a></li>
+          <li><a href="#regionalidade">Saberes Urbanos</a></li>
+          <li><a href="#comunidades">Saberes Regionais</a></li>
+          <li><a href="#compartilhar">Compartilhe</a></li>
+        </ul>
+      </div>
+
+      <div class="painel">
+        <strong>Artigos Recentes</strong>
+        <ul id="lista-artigos-comunidade" style="margin-top: 0.5rem;">
+          <li>Carregando...</li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="conteudo" id="conteudo-principal">
+      <header class="cabecalho-artigo">
+        <h1 id="introducao">Enciclopédia de Saberes Locais</h1>
+        <p class="resumo">Uma enciclopédia colaborativa sobre saberes locais, tradições regionais e conhecimentos
+          comunitários preservados e compartilhados pelos próprios usuários.</p>
+        <figure class="banner">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop"
+            alt="Vista urbana com pessoas em espaço público">
+          <figcaption>Vida urbana e circulação de saberes cotidianos.</figcaption>
+        </figure>
+      </header>
+
+      <aside class="caixa-informacoes">
+        <h2>Wikipe Saberes Locais</h2>
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop"
+          alt="Enciclopédia colaborativa de saberes locais">
+        <ul>
+          <li><strong>Tipo:</strong> Enciclopédia colaborativa</li>
+          <li><strong>Conteúdo:</strong> Saberes locais e regionais</li>
+          <li><strong>Autores:</strong> Comunidade de usuários</li>
+          <li><strong>Licença:</strong> CC BY-SA</li>
+        </ul>
+        <p><strong>Como funciona:</strong> Esta é uma enciclopédia colaborativa onde você, usuário, é o autor do
+          conteúdo. O conteúdo cresce organicamente através das contribuições da comunidade. <a
+            href="cadastro.html">Cadastre-se</a> e comece a contribuir!</p>
       </aside>
 
-      <article class="conteudo">
-        <header class="cabecalho-artigo">
-          <h1 id="introducao">Enciclopédia de Saberes Locais</h1>
-          <p class="resumo">Uma enciclopédia colaborativa sobre saberes locais, tradições regionais e conhecimentos comunitários preservados e compartilhados pelos próprios usuários.</p>
-          <figure class="banner">
-            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop" alt="Vista urbana com pessoas em espaço público" >
-            <figcaption>Vida urbana e circulação de saberes cotidianos.</figcaption>
-          </figure>
-        </header>
+      <section id="regionalidade">
+        <h2>Regional</h2>
+        <p>
+          Os <span class="term">Conhecimento regional</span> são conhecimentos práticos desenvolvidos nas cidades e
+          bairros. Nossa comunidade de colaboradores compartilha saberes como técnicas de jardinagem urbana, artesanato
+          local e
+          práticas comunitárias, preservando o conhecimento que circula nos territórios urbanos.
+        </p>
+        <ul>
+          <li>Receitas tradicionais de bairros</li>
+          <li>Técnicas de construção popular</li>
+          <li>Saberes de ofícios urbanos</li>
+        </ul>
+      </section>
 
-        <aside class="caixa-informacoes" aria-label="Informações sobre a Wiki">
-          <h2>Wikipe Saberes Locais</h2>
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="Enciclopédia colaborativa de saberes locais" >
-          <ul>
-            <li><strong>Tipo:</strong> Enciclopédia colaborativa</li>
-            <li><strong>Conteúdo:</strong> Saberes locais e regionais</li>
-            <li><strong>Autores:</strong> Comunidade de usuários</li>
-            <li><strong>Licença:</strong> CC BY-SA</li>
-          </ul>
-          <p><strong>Como funciona:</strong> Esta é uma enciclopédia colaborativa onde você, usuário, é o autor do conteúdo. Qualquer pessoa registrada pode criar novos artigos sobre saberes locais, editar artigos existentes e melhorar o conhecimento compartilhado. O conteúdo cresce organicamente através das contribuições da comunidade, garantindo que os saberes locais sejam preservados e difundidos por quem realmente os conhece. <a href="cadastro.html">Cadastre-se</a> e comece a contribuir com sua comunidade!</p>
-        </aside>
+      <section id="comunidades">
+        <h2>Comunitario</h2>
+        <p>
+          Os <span class="term">Conhecimento Comunitario</span> são conhecimentos transmitidos através de gerações em
+          diferentes
+          territórios. Nossa enciclopédia é construída por pessoas que vivem e conhecem essas tradições, compartilhando
+          receitas,
+          técnicas, histórias e práticas que fazem parte da identidade cultural de suas regiões.
+        </p>
+      </section>
 
-        <section id="regionalidade">
-          <h2>Regional</h2>
-          <p>
-            Os <span class="term">Conhecimento regional</span> são conhecimentos práticos desenvolvidos nas cidades e bairros.
-            Nossa comunidade de colaboradores compartilha saberes como técnicas de jardinagem urbana,artesanato local e práticas comunitárias, 
-            preservando o conhecimento que circula nos territórios urbanos.
-          </p>
-          <ul>
-            <li>Receitas tradicionais de bairros</li>
-            <li>Técnicas de construção popular</li>
-            <li>Saberes de ofícios urbanos</li>
-          </ul>
-        </section>
+      <section id="compartilhar">
+        <h2>Compartilhe seus Saberes</h2>
+        <p>
+          Quer compartilhar seus saberes locais e regionais? <a href="cadastro.html">Crie uma conta</a> ou <a
+            href="login.html">entre</a> para contribuir. Após o login, use o botão <strong>Criar Artigo</strong> no menu
+          superior.
+        </p>
+      </section>
+    </article>
+  </main>
 
-        <section id="comunidades">
-          <h2>Comunitario</h2>
-          <p>
-            Os <span>Conhecimento Comunitario</span> são conhecimentos transmitidos através de gerações em diferentes territórios. 
-            Nossa enciclopédia é construída por pessoas que vivem e conhecem essas tradições, compartilhando receitas, técnicas, 
-            histórias e práticas que fazem parte da identidade cultural de suas regiões.
-          </p>
-        </section>
+  <footer class="rodape" id="sobre">
+    <p>
+      <span class="material-symbols-outlined icon" aria-hidden="true">location_on</span>
+      Um projeto aberto sobre saberes locais.
+    </p>
+    <p>Conteúdo disponível sob licença CC BY-SA.</p>
+    <div style="margin-top: 1rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem; font-size: 0.85rem;">
+      <p><strong>Currículo dos integrantes:</strong></p>
+      <p>Gustavo Gomes Pereira dos Santos: <a href="#" target="_blank">Currículo</a></p>
+      <p>Higor Silva Fernandes: <a href="#" target="_blank">Currículo</a></p>
+      <p>Rafael de Godoy Vianna: <a href="#" target="_blank">Currículo</a></p>
+    </div>
+  </footer>
 
-        <section id="compartilhar">
-          <h2>Compartilhe seus Saberes</h2>
-          <p>
-            Quer compartilhar seus saberes locais e regionais? <a href="cadastro.html">Crie uma conta</a> ou <a href="login.html">entre</a> para contribuir com nossa enciclopédia colaborativa.
-          </p>
-        </section>
+  <script src="script.js"></script>
+</body>
 
-
-      </article>
-    </main>
-
-    <footer class="rodape" id="sobre">
-      <p>
-        <span class="material-symbols-outlined icon" aria-hidden="true">location_on</span>
-        Um projeto aberto sobre saberes locais.
-      </p>
-      <p>Conteúdo disponível sob licença CC BY-SA.</p>
-      <p>Curriculo dos integrantes.</p>
-      <p>Gustavo Gomes Pereira dos Santos:<a href="https://gustavgomes36.github.io/Curriculum-Vitae">https://gustavgomes36.github.io/Curriculum-Vitae</a></p>
-      <p>Higor Silva Fernandes:<a href="https://fernandeshigor.github.io/Modelo-de-Curr-culo/">https://fernandeshigor.github.io/Modelo-de-Curr-culo/</a></p>
-      <p>Rafael de Godoy Vianna:<a href="https://rafinhagvianna.github.io/meu-cv/">https://rafinhagvianna.github.io/meu-cv/</a></p>
-    </footer>
-   </body>
-  </html>
-
+</html>
